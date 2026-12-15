@@ -554,7 +554,7 @@ window.addPeople=async()=>{
   try{const c=await createUserWithEmailAndPassword(sa,em(u),pw);await signOut(sa);
    const d={name,username:u,role:me.role==="admin"?"teacher":"student",active:true,createdAt:Date.now()};if(me.role==="teacher")d.teacherId=me.uid;
    await setDoc(doc(db,"users",c.user.uid),d);ok++}catch(e){left.push(l);bad.push(u+" ← "+arErr(e))}}
- m.innerHTML=`تم إنشاء ${ok} حساب.`+(bad.length?"<br>تعذر: "+bad.map(escapeHTML).join("<br>"):"");g("pBulk").value=left.join("\n");renderPeople()};
+ m.innerHTML=`تم إنشاء ${ok} حساب.`+(bad.length?"<br>تعذر: "+bad.map(escapeHTML).join("<br>"):"");g("pBulk").value=left.join("\n");renderPeople()}; 
 </script>
 </body>
 </html>
